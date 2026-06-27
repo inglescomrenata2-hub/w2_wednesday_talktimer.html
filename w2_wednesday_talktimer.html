@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Talk Timer · Life Events & Emotions | English Pocket Planner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --cream:#F5F0E8;--paper:#EDE8DF;--rule:#D4CCC0;
+    --black:#1A1814;--charcoal:#2D2926;
+    --terra:#C2714F;--terra-light:#D4896A;
+    --warm:#8B7355;--muted:#6B6357;--white:#FDFAF5;
+    --success:#5B9E6B;--error:#C2504F;
+  }
+  body{font-family:'Inter','Helvetica Neue',sans-serif;background:var(--cream);color:var(--black);min-height:100vh}
+
+  header{background:var(--white);border-bottom:1px solid var(--rule);padding:0 28px;display:flex;align-items:stretch;justify-content:space-between;min-height:52px}
+  .wordmark{display:flex;align-items:center;font-family:'Arial Black','Helvetica Neue',Helvetica,sans-serif;font-weight:900;font-size:14px;letter-spacing:2px;text-transform:uppercase;border-right:1px solid var(--rule);padding-right:20px;margin-right:20px}
+  .wordmark span{color:var(--terra)}
+  .hd-meta{display:flex;align-items:center;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#B5A48A}
+  .badge{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--terra);font-weight:700;border:1px solid var(--terra);padding:4px 10px;display:flex;align-items:center}
+
+  .hero{background:var(--black);padding:40px 32px 36px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(194,113,79,.1)}
+  .eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+  .eyebrow::after{content:'';width:40px;height:1px;background:var(--terra);opacity:.4}
+  .hero h1{font-family:'Arial Black','Helvetica Neue',Helvetica,sans-serif;font-weight:900;font-size:36px;letter-spacing:-1.5px;color:var(--white);line-height:1.05}
+  .hero h1 em{font-family:'Georgia',serif;font-weight:400;font-style:italic;color:var(--terra);font-size:34px}
+  .hero-goal{font-size:13px;color:#B5A48A;margin-top:14px;line-height:1.6;max-width:500px}
+  .hero-goal strong{color:var(--white)}
+  .hero-tags{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .htag{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:4px 10px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.4)}
+  .htag.on{border-color:var(--terra);color:var(--terra)}
+
+  .wrap{max-width:660px;margin:0 auto;padding:36px 24px 80px}
+  .sec-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+  .sec-label::after{content:'';flex:1;height:1px;background:var(--rule)}
+
+  .focus-box{background:var(--white);border:1px solid var(--rule);border-left:3px solid var(--terra);padding:18px 22px;margin-bottom:32px}
+  .focus-box h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:12px}
+  .focus-item{display:flex;gap:10px;font-size:13px;color:var(--charcoal);line-height:1.6;margin-bottom:8px}
+  .focus-item:last-child{margin-bottom:0}
+  .focus-item::before{content:'◆';color:var(--terra);font-size:8px;margin-top:4px;flex-shrink:0}
+
+  /* VOCAB PILLS */
+  .vocab-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+  .pill{padding:7px 14px;font-size:12px;font-weight:600;border:1px solid var(--rule);background:var(--white);color:var(--charcoal)}
+  .pill span{color:var(--terra);margin-right:4px}
+
+  .topics-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+  .topic-btn{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--white);border:1px solid var(--rule);cursor:pointer;text-align:left;transition:all .15s;width:100%}
+  .topic-btn:hover{border-color:var(--terra)}
+  .topic-btn.active{border-color:var(--black);background:var(--black)}
+  .topic-num{font-family:'Arial Black',Helvetica,sans-serif;font-size:11px;font-weight:900;color:var(--terra);min-width:20px;letter-spacing:1px}
+  .topic-info{flex:1}
+  .topic-name{font-size:14px;font-weight:600;color:var(--black);margin-bottom:3px}
+  .topic-btn.active .topic-name{color:var(--white)}
+  .topic-focus{font-size:11px;color:var(--muted);line-height:1.4}
+  .topic-btn.active .topic-focus{color:#B5A48A}
+  .topic-dur{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:600;border:1px solid var(--rule);padding:3px 8px;flex-shrink:0}
+  .topic-btn.active .topic-dur{border-color:rgba(255,255,255,.2);color:#B5A48A}
+  .topic-done{font-size:14px;flex-shrink:0}
+
+  .timer-card{background:var(--black);padding:32px;margin-bottom:28px;position:relative;overflow:hidden}
+  .timer-card::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(194,113,79,.08)}
+  .timer-eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:10px}
+  .timer-topic{font-family:'Georgia',serif;font-style:italic;font-size:20px;color:var(--white);margin-bottom:6px;line-height:1.3}
+  .timer-prompt{font-size:13px;color:#B5A48A;margin-bottom:10px;line-height:1.6;max-width:480px}
+  .timer-goals{display:flex;flex-direction:column;gap:6px;margin-bottom:24px;padding:12px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+  .goal-item{display:flex;gap:8px;font-size:12px;color:#B5A48A;line-height:1.5}
+  .goal-item::before{content:'→';color:var(--terra);flex-shrink:0}
+
+  .timer-circle-wrap{display:flex;justify-content:center;margin-bottom:24px}
+  .circle-svg{transform:rotate(-90deg)}
+  .circle-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:6}
+  .circle-fill{fill:none;stroke:var(--terra);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s linear;stroke-dasharray:408;stroke-dashoffset:408}
+  .circle-fill.warning{stroke:#D4A84B}
+  .circle-fill.danger{stroke:var(--terra-light);animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .timer-inner{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .timer-digits{font-family:'Arial Black',Helvetica,sans-serif;font-size:44px;font-weight:900;color:var(--white);letter-spacing:-2px;line-height:1}
+  .timer-unit{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#B5A48A;margin-top:4px}
+
+  .phase-bar{display:flex;gap:6px;justify-content:center;margin-bottom:20px}
+  .phase-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .3s}
+  .phase-dot.done{background:var(--success)}
+  .phase-dot.active{background:var(--terra)}
+
+  .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn-start{background:var(--terra);color:var(--white);border:none;padding:13px 32px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+  .btn-start:hover{background:var(--terra-light)}
+  .btn-start:disabled{opacity:.35;cursor:default}
+  .btn-skip{background:transparent;color:#B5A48A;border:1px solid rgba(255,255,255,.15);padding:12px 20px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;display:none}
+  .btn-skip:hover{border-color:rgba(255,255,255,.35);color:var(--white)}
+  .btn-reset-sm{background:transparent;color:#B5A48A;border:1px solid rgba(255,255,255,.1);padding:12px 16px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+
+  .toast{display:none;padding:10px 16px;font-size:12px;font-weight:600;text-align:center;margin-bottom:12px}
+  .toast.show{display:block;background:var(--success);color:var(--white)}
+  .toast.warn{background:#D4A84B;color:var(--white)}
+
+  .tips-box{background:var(--white);border:1px solid var(--rule);border-left:3px solid var(--terra);padding:20px 24px;margin-bottom:32px}
+  .tips-box h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:12px}
+  .tip-item{display:flex;gap:10px;font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+  .tip-item:last-child{margin-bottom:0}
+  .tip-item::before{content:'→';color:var(--terra);flex-shrink:0}
+
+  .results-card{display:none;background:var(--white);border:1px solid var(--rule);padding:32px;margin-top:8px}
+  .results-card.show{display:block}
+  .results-title{font-family:'Arial Black',Helvetica,sans-serif;font-size:20px;font-weight:900;letter-spacing:-0.5px;color:var(--black);margin-bottom:4px}
+  .results-sub{font-size:12px;color:var(--muted);margin-bottom:24px}
+  .result-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .result-row:last-of-type{border-bottom:none}
+  .rr-num{font-family:'Arial Black',Helvetica,sans-serif;font-size:11px;font-weight:900;color:var(--terra);min-width:20px}
+  .rr-info{flex:1}
+  .rr-name{font-size:14px;font-weight:600;color:var(--black);margin-bottom:2px}
+  .rr-time{font-size:12px;color:var(--muted)}
+  .rr-bar-wrap{width:100px;height:4px;background:var(--paper);border-radius:99px;overflow:hidden}
+  .rr-bar{height:100%;background:var(--terra);border-radius:99px}
+  .rr-status{font-size:10px;font-weight:700;letter-spacing:1px;min-width:48px;text-align:right}
+  .rr-status.full{color:var(--success)}
+  .rr-status.partial{color:#D4A84B}
+  .rr-status.skipped{color:var(--muted)}
+  .results-msg{background:var(--cream);border:1px solid var(--rule);padding:16px 20px;margin-top:20px;font-size:13px;color:var(--charcoal);line-height:1.7}
+  .results-msg strong{color:var(--terra)}
+  .btn-restart{background:var(--black);color:var(--cream);border:none;padding:13px 28px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:20px}
+
+  @media(max-width:580px){
+    .hero{padding:28px 20px}
+    .hero h1{font-size:26px}
+    .hero h1 em{font-size:24px}
+    .wrap{padding:28px 16px 60px}
+    header{padding:0 16px}
+    .controls{flex-direction:column;align-items:stretch;text-align:center}
+    .timer-digits{font-size:36px}
+    .rr-bar-wrap{width:60px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center">
+    <div class="wordmark">Renata<span>em</span>Inglês</div>
+    <span class="hd-meta">English Pocket Planner</span>
+  </div>
+  <div style="display:flex;align-items:center">
+    <span class="badge">Week 2 · Wednesday</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Talk Timer · Week 2 · Wednesday</div>
+  <h1>Life Events<br><em>& Emotions</em></h1>
+  <p class="hero-goal"><strong>Goal:</strong> Use life events vocabulary and emotion words naturally to talk about real moments from your life.</p>
+  <div class="hero-tags">
+    <span class="htag on">Life Events</span>
+    <span class="htag on">Emotions</span>
+    <span class="htag on">Personal Stories</span>
+    <span class="htag on">Fluency</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="sec-label">Focus for today</div>
+  <div class="focus-box">
+    <h4>◆ What to use while you speak</h4>
+    <div class="focus-item">Use <strong>life event expressions</strong> — graduated, fell in love, moved to, quit my job, started over, realized, broke up, achieved a dream…</div>
+    <div class="focus-item">Use <strong>emotion words</strong> to add depth — I felt overwhelmed / proud / terrified / relieved / heartbroken when…</div>
+    <div class="focus-item">Use <strong>Past Simple</strong> for everything — this is storytelling practice, all in the past.</div>
+    <div class="focus-item">Be <strong>specific</strong> — use real names, places, years. "In 2019, I moved to Rio and felt completely overwhelmed."</div>
+  </div>
+
+  <div class="sec-label">Vocabulary to use</div>
+  <div class="vocab-pills">
+    <div class="pill"><span>◆</span>graduated</div>
+    <div class="pill"><span>◆</span>fell in love</div>
+    <div class="pill"><span>◆</span>moved to</div>
+    <div class="pill"><span>◆</span>quit my job</div>
+    <div class="pill"><span>◆</span>started over</div>
+    <div class="pill"><span>◆</span>realized</div>
+    <div class="pill"><span>◆</span>broke up</div>
+    <div class="pill"><span>◆</span>achieved a dream</div>
+    <div class="pill"><span>◆</span>overwhelmed</div>
+    <div class="pill"><span>◆</span>relieved</div>
+    <div class="pill"><span>◆</span>proud</div>
+    <div class="pill"><span>◆</span>terrified</div>
+    <div class="pill"><span>◆</span>heartbroken</div>
+  </div>
+
+  <div class="sec-label">Topics</div>
+  <div class="topics-grid" id="topicsList"></div>
+
+  <div class="tips-box">
+    <h4>◆ Speaking Tips</h4>
+    <div class="tip-item">Antes de começar cada tópico, pense em 2 segundos: qual life event e qual emoção você vai usar.</div>
+    <div class="tip-item">Se esquecer uma palavra, descreva: "the feeling when everything is too much" = overwhelmed.</div>
+    <div class="tip-item">Conecte eventos com emoções: "I moved to a new city and felt terrified at first, but then I realized…"</div>
+    <div class="tip-item">Grave o áudio — ouça depois e conte quantas vezes usou life events vocabulary.</div>
+  </div>
+
+  <div class="sec-label">Timer</div>
+  <div class="timer-card">
+    <div class="toast" id="toast"></div>
+    <div class="timer-eyebrow">Speaking Sprint</div>
+    <div class="timer-topic" id="timerTopic">Selecione um tópico acima</div>
+    <div class="timer-prompt" id="timerPrompt">Escolha um tópico para ver o prompt aqui.</div>
+    <div class="timer-goals" id="timerGoals" style="display:none"></div>
+
+    <div class="phase-bar" id="phasebar"></div>
+
+    <div class="timer-circle-wrap">
+      <div style="position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center">
+        <svg class="circle-svg" width="160" height="160" viewBox="0 0 140 140">
+          <circle class="circle-bg" cx="70" cy="70" r="65"/>
+          <circle class="circle-fill" id="circleArc" cx="70" cy="70" r="65"/>
+        </svg>
+        <div class="timer-inner">
+          <div class="timer-digits" id="timerDisplay">—</div>
+          <div class="timer-unit" id="timerUnit">select topic</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-start" id="btnStart" onclick="handleStart()" disabled>Start →</button>
+      <button class="btn-skip" id="btnSkip" onclick="skipTopic()">Skip topic</button>
+      <button class="btn-reset-sm" onclick="resetTimer()">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="results-card" id="resultsCard">
+    <div class="results-title">Session Complete</div>
+    <div class="results-sub" id="resultsSub"></div>
+    <div id="resultsList"></div>
+    <div class="results-msg" id="resultsMsg"></div>
+    <button class="btn-restart" onclick="restartAll()">↺ Praticar novamente</button>
+  </div>
+
+</div>
+
+<script>
+const TOPICS = [
+  {
+    id:1, label:"01", duration:60,
+    name:"A moment that changed your life",
+    focus:"Life events + Past Simple",
+    prompt:"Tell me about one moment — a decision, an event, a realization — that changed the direction of your life.",
+    goals:["Use at least 2 life event expressions: graduated, moved to, quit, realized, started over…","Use at least 1 emotion word: overwhelmed, proud, terrified, relieved…","Be specific: use a year, a place, a name"]
+  },
+  {
+    id:2, label:"02", duration:60,
+    name:"A time you felt overwhelmed",
+    focus:"Emotions + context",
+    prompt:"Describe a time in your life when you felt completely overwhelmed. What was happening? What did you do?",
+    goals:["Start with the context: 'It was [year/time]. I had just…'","Use emotion words: overwhelmed, anxious, terrified, lost…","End with: 'In the end, I realized that…' or 'Eventually I felt…'"]
+  },
+  {
+    id:3, label:"03", duration:90,
+    name:"A fresh start",
+    focus:"started over · moved to · quit · realized",
+    prompt:"Talk about a time you started over — a new city, a new job, a new relationship, a new version of yourself. What happened and how did you feel?",
+    goals:["Use started over, moved to or quit my job naturally","Use before/after contrast: 'Before that I was… After I decided to…'","Include at least 2 emotion words to show how you felt at different stages"]
+  },
+  {
+    id:4, label:"04", duration:90,
+    name:"Achieving something you're proud of",
+    focus:"achieved a dream · proud · graduated",
+    prompt:"Tell me about something you achieved that you're really proud of. How did you get there? What did it feel like when it happened?",
+    goals:["Use achieved a dream, graduated or a similar expression","Use proud, relieved, or another positive emotion","Tell the journey — not just the result. Use: first… then… finally…"]
+  },
+  {
+    id:5, label:"05", duration:120,
+    name:"Your life story in 2 minutes",
+    focus:"Everything — all vocabulary from this week",
+    prompt:"Tell me the story of your life in 2 minutes. Hit the big moments — where you grew up, what you studied, who you fell in love with, what you achieved, what you realized.",
+    goals:["Use at least 5 different life event expressions","Use at least 3 emotion words","Don't stop — connect everything with: then… after that… eventually… looking back…"]
+  },
+];
+
+const CIRCUMFERENCE=2*Math.PI*65;
+let currentIdx=null,timerInterval=null,timeLeft=0,totalTime=0,isRunning=false,sessionResults=[];
+
+function fmt(s){const m=Math.floor(s/60),sec=s%60;return m>0?`${m}:${sec.toString().padStart(2,'0')}`:String(s);}
+
+function renderTopics(){
+  const grid=document.getElementById('topicsList');
+  grid.innerHTML='';
+  TOPICS.forEach((t,i)=>{
+    const done=sessionResults.find(r=>r.id===t.id);
+    const active=currentIdx===i;
+    const btn=document.createElement('button');
+    btn.className='topic-btn'+(active?' active':'');
+    btn.onclick=()=>selectTopic(i);
+    btn.innerHTML=`
+      <span class="topic-num">${t.label}</span>
+      <div class="topic-info">
+        <div class="topic-name">${t.name}</div>
+        <div class="topic-focus">${t.focus}</div>
+      </div>
+      <span class="topic-dur">${fmt(t.duration)}</span>
+      <span class="topic-done">${done?(done.completed?'✅':'⏭'):''}</span>
+    `;
+    grid.appendChild(btn);
+  });
+}
+
+function renderPhasebar(){
+  const bar=document.getElementById('phasebar');
+  bar.innerHTML='';
+  TOPICS.forEach((_,i)=>{
+    const done=sessionResults.find(r=>r.id===TOPICS[i].id);
+    const dot=document.createElement('div');
+    dot.className='phase-dot'+(done?' done':(currentIdx===i?' active':''));
+    bar.appendChild(dot);
+  });
+}
+
+function selectTopic(idx){
+  if(isRunning)return;
+  currentIdx=idx;
+  const t=TOPICS[idx];
+  timeLeft=t.duration;totalTime=t.duration;
+  document.getElementById('timerTopic').textContent=t.name;
+  document.getElementById('timerPrompt').textContent=t.prompt;
+  const g=document.getElementById('timerGoals');
+  g.style.display='flex';
+  g.innerHTML=t.goals.map(gl=>`<div class="goal-item">${gl}</div>`).join('');
+  document.getElementById('timerDisplay').textContent=fmt(timeLeft);
+  document.getElementById('timerUnit').textContent=timeLeft>=60?'minutes':'seconds';
+  document.getElementById('btnStart').disabled=false;
+  document.getElementById('btnStart').textContent='Start →';
+  document.getElementById('btnSkip').style.display='none';
+  updateArc(1,1);
+  document.getElementById('circleArc').classList.remove('warning','danger');
+  renderTopics();renderPhasebar();
+}
+
+function updateArc(left,total){
+  const arc=document.getElementById('circleArc');
+  const pct=left/total;
+  arc.style.strokeDashoffset=CIRCUMFERENCE*(1-pct);
+  arc.classList.remove('warning','danger');
+  if(pct<=0.25&&pct>0.1)arc.classList.add('warning');
+  else if(pct<=0.1)arc.classList.add('danger');
+}
+
+function handleStart(){if(currentIdx===null)return;isRunning?pauseTimer():startTimer();}
+function startTimer(){isRunning=true;document.getElementById('btnStart').textContent='Pause ⏸';document.getElementById('btnSkip').style.display='inline-block';timerInterval=setInterval(tick,1000);}
+function pauseTimer(){isRunning=false;clearInterval(timerInterval);document.getElementById('btnStart').textContent='Resume →';}
+
+function tick(){
+  timeLeft--;
+  document.getElementById('timerDisplay').textContent=fmt(timeLeft);
+  document.getElementById('timerUnit').textContent=timeLeft>=60?'minutes':'seconds';
+  updateArc(timeLeft,totalTime);
+  if(timeLeft===30)showToast('30 seconds — wrap it up!','warn');
+  if(timeLeft===10)showToast('10 seconds… finish your thought!','warn');
+  if(timeLeft<=0){clearInterval(timerInterval);isRunning=false;completeTopic(true);}
+}
+
+function skipTopic(){clearInterval(timerInterval);isRunning=false;completeTopic(false);}
+
+function completeTopic(completed){
+  const t=TOPICS[currentIdx];
+  const elapsed=totalTime-timeLeft;
+  sessionResults.push({id:t.id,name:t.name,elapsed,total:totalTime,completed});
+  showToast(completed?'✓ Time\'s up! Great job!':'⏭ Skipped.');
+  document.getElementById('btnStart').textContent='Start →';
+  document.getElementById('btnSkip').style.display='none';
+  document.getElementById('btnStart').disabled=true;
+  document.getElementById('timerDisplay').textContent='✓';
+  document.getElementById('timerUnit').textContent='done';
+  renderTopics();renderPhasebar();
+  setTimeout(()=>{const next=findNext();if(next!==null)selectTopic(next);else showResults();},1800);
+}
+
+function findNext(){
+  const doneIds=sessionResults.map(r=>r.id);
+  for(let i=0;i<TOPICS.length;i++)if(!doneIds.includes(TOPICS[i].id))return i;
+  return null;
+}
+
+function resetTimer(){
+  clearInterval(timerInterval);isRunning=false;
+  if(currentIdx!==null){
+    const t=TOPICS[currentIdx];
+    timeLeft=t.duration;totalTime=t.duration;
+    document.getElementById('timerDisplay').textContent=fmt(timeLeft);
+    document.getElementById('timerUnit').textContent=timeLeft>=60?'minutes':'seconds';
+    updateArc(1,1);
+    document.getElementById('circleArc').classList.remove('warning','danger');
+    document.getElementById('btnStart').textContent='Start →';
+    document.getElementById('btnStart').disabled=false;
+    document.getElementById('btnSkip').style.display='none';
+  }
+}
+
+function showResults(){
+  const card=document.getElementById('resultsCard');
+  card.classList.add('show');
+  const completed=sessionResults.filter(r=>r.completed).length;
+  const totalElapsed=sessionResults.reduce((s,r)=>s+r.elapsed,0);
+  document.getElementById('resultsSub').textContent=`${completed} of ${TOPICS.length} topics completed · ${totalElapsed}s total speaking time`;
+  const list=document.getElementById('resultsList');
+  list.innerHTML='';
+  sessionResults.forEach((r,i)=>{
+    const pct=Math.min(100,Math.round((r.elapsed/r.total)*100));
+    const sc=r.completed?'full':r.elapsed>0?'partial':'skipped';
+    const sl=r.completed?'FULL':r.elapsed>0?'PARTIAL':'SKIP';
+    list.innerHTML+=`<div class="result-row">
+      <span class="rr-num">0${i+1}</span>
+      <div class="rr-info"><div class="rr-name">${r.name}</div><div class="rr-time">Spoke for ${r.elapsed}s of ${r.total}s</div></div>
+      <div class="rr-bar-wrap"><div class="rr-bar" style="width:${pct}%"></div></div>
+      <span class="rr-status ${sc}">${sl}</span>
+    </div>`;
+  });
+  let msg='';
+  if(completed===TOPICS.length)msg=`<strong>Excellent session!</strong> You completed all 5 topics using life events and emotions vocabulary. ${totalElapsed} seconds of real personal storytelling in English. Tomorrow, bring this vocabulary into your Story Connectors practice.`;
+  else if(completed>=3)msg=`<strong>Strong session!</strong> ${completed} topics done. The vocabulary you used today — fell in love, realized, overwhelmed — is exactly what makes a story feel real and personal. Keep going.`;
+  else msg=`<strong>Good start!</strong> Personal stories are the hardest to tell in a second language. Try the topics you skipped — even 30 seconds of real English storytelling builds fluency.`;
+  document.getElementById('resultsMsg').innerHTML=msg;
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function restartAll(){
+  sessionResults=[];currentIdx=null;
+  clearInterval(timerInterval);isRunning=false;
+  document.getElementById('resultsCard').classList.remove('show');
+  document.getElementById('timerTopic').textContent='Selecione um tópico acima';
+  document.getElementById('timerPrompt').textContent='Escolha um tópico para ver o prompt aqui.';
+  document.getElementById('timerGoals').style.display='none';
+  document.getElementById('timerDisplay').textContent='—';
+  document.getElementById('timerUnit').textContent='select topic';
+  document.getElementById('btnStart').disabled=true;
+  document.getElementById('btnStart').textContent='Start →';
+  document.getElementById('btnSkip').style.display='none';
+  document.getElementById('circleArc').style.strokeDashoffset=CIRCUMFERENCE;
+  renderTopics();renderPhasebar();
+}
+
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast show'+(type?' '+type:'');
+  setTimeout(()=>t.className='toast',2500);
+}
+
+renderTopics();renderPhasebar();
+</script>
+</body>
+</html>
